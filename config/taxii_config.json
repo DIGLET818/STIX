@@ -1,0 +1,18 @@
+{
+  "taxii": {
+    "max_content_length": 10485760,
+    "log_level": "INFO"
+  },
+  "backend": {
+    "module_class": "medallion.backends.memory_backend.MemoryBackend",
+    "filename": ""
+  },
+  "auth": {
+    "module_class": "medallion.auth.basic_auth.BasicAuth",
+    "config": {
+      "users": {
+        "admin": "changeme"
+      }
+    }
+  }
+}

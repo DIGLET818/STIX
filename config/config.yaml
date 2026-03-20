@@ -1,0 +1,67 @@
+# Pipeline configuration
+sources:
+  spamhausdrop:
+    enabled: true        # no key; Spamhaus DROP – hijacked/abused IP ranges (https://www.spamhaus.org/drop/)
+    limit: 2000
+  dshield:
+    enabled: true        # no key; SANS Internet Storm Center – top attacking IPs (https://dshield.org/)
+    limit: 500
+  stopforumspam:
+    enabled: true        # no key; toxic IP ranges (https://www.stopforumspam.com/)
+    limit: 2000
+  greensnow:
+    enabled: true        # no key; bruteforce/attacker IPs (https://greensnow.co/)
+    limit: 2000
+  emergingthreats:
+    enabled: true        # no key; Proofpoint ET Open – compromised IPs (https://rules.emergingthreats.net/)
+    limit: 2000
+  firehol:
+    enabled: true        # no key; FireHOL Level1 aggregated blocklist (https://iplists.firehol.org/)
+    limit: 2000
+  urlhaus:
+    enabled: true
+    # Auth key from .env: ABUSE_CH_AUTH_KEY
+    limit: 1000          # max URLs per run (recent)
+  malwarebazaar:
+    enabled: true
+    limit: 500           # max samples per run (recent)
+  threatfox:
+    enabled: true        # same ABUSE_CH_AUTH_KEY as URLhaus/MalwareBazaar
+    days: 3              # IOCs from last N days (1-7)
+  openphish:
+    enabled: true        # no key; free community feed
+    limit: 2000
+  phishdestroy:
+    enabled: true        # no key; free feed from api.destroy.tools
+    limit: 5000
+    list: primary        # primary | community | primary_active | community_active
+  blocklistde:
+    enabled: true        # no key; attacker IPs from last hour
+    limit: 2000
+    time_seconds: 3600
+  sslbl:
+    enabled: true        # no key; Abuse.ch SSL cert blacklist (malware C&C)
+    limit: 2000
+  abuseipdb:
+    enabled: true        # ABUSEIPDB_API_KEY required (free tier: 10k blacklist/day)
+    limit: 5000
+    confidence_minimum: 90
+  binarydefense:
+    enabled: true        # no key; free banlist from binarydefense.com
+    limit: 5000
+
+deduplication:
+  confidence:
+    per_source: 25       # points per distinct source (max 100)
+    recency_days: 30     # bonus if last_seen within this many days
+    recency_bonus: 10    # extra points for recent
+
+stix:
+  identity_name: "Threat Intel Pipeline"
+  identity_description: "Aggregated OSINT from Spamhaus DROP, DShield, StopForumSpam, GreenSnow, Emerging Threats, FireHOL, URLhaus, MalwareBazaar, ThreatFox, OpenPhish, PhishDestroy, Blocklist.de, SSLBL, AbuseIPDB, Binary Defense"
+  indicator_valid_until_days: 90   # optional valid_until offset from last_seen
+
+taxii:
+  host: "0.0.0.0"
+  port: 5000
+  # config file for medallion: config/taxii_config.json

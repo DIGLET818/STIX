@@ -1,0 +1,13 @@
+# Secrets – never commit
+.env
+
+# Python
+venv/
+.venv/
+*.pyc
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+# Data and cache
+data/
